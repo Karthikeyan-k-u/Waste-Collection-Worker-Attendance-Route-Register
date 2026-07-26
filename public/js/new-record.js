@@ -188,7 +188,7 @@ function updateSyncStatus(status) {
 }
 
 /* Initialize */
-document.addEventListener('DOMContentLoaded', () => {
+function initNewRecordPage() {
   loadFormData();
   initNotesCounter();
 
@@ -208,4 +208,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const el = document.getElementById(id);
     if (el) el.addEventListener('change', () => clearFieldError(id));
   });
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initNewRecordPage);
+} else {
+  initNewRecordPage();
+}

@@ -234,7 +234,7 @@ async function handleSync() {
 }
 
 /* Initialize dashboard */
-document.addEventListener('DOMContentLoaded', () => {
+function initDashboardPage() {
   loadDashboard();
 
   /* Attach search listener */
@@ -256,4 +256,10 @@ document.addEventListener('DOMContentLoaded', () => {
   /* Sync button */
   const syncBtn = document.getElementById('sync-btn');
   if (syncBtn) syncBtn.addEventListener('click', handleSync);
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initDashboardPage);
+} else {
+  initDashboardPage();
+}

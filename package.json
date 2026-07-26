@@ -1,0 +1,29 @@
+{
+  "name": "waste-worker-route-register",
+  "version": "2.0.0",
+  "description": "Waste Collection Worker Attendance and Route Register - Cloudflare Workers + D1",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply waste-worker-route-register-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply waste-worker-route-register-db --remote",
+    "db:seed:local": "wrangler d1 execute waste-worker-route-register-db --local --file=./seed.sql",
+    "db:seed:remote": "wrangler d1 execute waste-worker-route-register-db --remote --file=./seed.sql",
+    "test": "vitest run --config vitest.config.mjs"
+  },
+  "keywords": [
+    "waste-management",
+    "attendance",
+    "route-register",
+    "cloudflare-workers",
+    "d1"
+  ],
+  "author": "Karthikeyan K U",
+  "license": "MIT",
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "^0.18.8",
+    "vitest": "^4.1.10",
+    "wrangler": "^4.114.0"
+  }
+}

@@ -307,4 +307,12 @@ function showDetailError(msg) {
   }
 }
 
-document.addEventListener('DOMContentLoaded', loadRecordDetail);
+function initRecordDetailsPage() {
+  loadRecordDetail();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initRecordDetailsPage);
+} else {
+  initRecordDetailsPage();
+}
