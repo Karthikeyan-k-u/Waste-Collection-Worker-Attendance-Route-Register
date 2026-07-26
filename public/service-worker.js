@@ -1,4 +1,4 @@
-const CACHE_NAME = 'waste-route-register-v6';
+const CACHE_NAME = 'waste-route-register-v8';
 
 const STATIC_ASSETS = [
   '/',
@@ -25,7 +25,6 @@ const STATIC_ASSETS = [
   '/images/icon-512.png'
 ];
 
-/* Install: cache static assets */
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -34,7 +33,6 @@ self.addEventListener('install', (event) => {
   );
 });
 
-/* Activate: clean old caches */
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then(keys =>
@@ -45,26 +43,18 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-/* Fetch strategy:
-   - Cache-first for static HTML, CSS, JS files
-   - Network-first for GET API requests
-   - No caching for POST, PUT, DELETE requests
-*/
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
-  /* Do not cache non-GET requests */
   if (request.method !== 'GET') {
     return;
   }
 
-  /* API requests: network-first */
   if (url.pathname.startsWith('/api/')) {
     event.respondWith(
       fetch(request)
         .then(response => {
-          /* Cache successful GET API responses */
           if (response.ok) {
             const responseClone = response.clone();
             caches.open(CACHE_NAME).then(cache => {
@@ -86,7 +76,21 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  /* Static files: cache-first */
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request)
+        .then(response => {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache => {
+            cache.put(request, copy);
+          });
+          return response;
+        })
+        .catch(() => caches.match(request))
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(request).then(cachedResponse => {
       if (cachedResponse) return cachedResponse;

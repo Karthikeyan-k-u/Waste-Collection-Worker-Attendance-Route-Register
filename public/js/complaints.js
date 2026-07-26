@@ -229,7 +229,7 @@ function showComplaintsError(msg) {
 }
 
 /* Initialize */
-document.addEventListener('DOMContentLoaded', () => {
+function initComplaintsPage() {
   loadComplaints();
 
   /* Set default date */
@@ -256,4 +256,10 @@ document.addEventListener('DOMContentLoaded', () => {
   /* Form submit */
   const form = document.getElementById('complaint-form');
   if (form) form.addEventListener('submit', handleComplaintSubmit);
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initComplaintsPage);
+} else {
+  initComplaintsPage();
+}

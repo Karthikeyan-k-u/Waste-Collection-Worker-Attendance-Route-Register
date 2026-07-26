@@ -99,22 +99,22 @@ function initMobileMenu() {
   }
 }
 
-/* Highlight active nav link based on current page */
 function highlightActiveNav() {
   const path = window.location.pathname;
   const links = document.querySelectorAll('.nav a');
   links.forEach(link => {
+    link.classList.remove('active');
     const href = link.getAttribute('href');
-    if (href === path || (path === '/' && href === '/') || (path === '/index.html' && href === '/')) {
+    if (href === path) {
       link.classList.add('active');
-    } else if (path.includes(href) && href !== '/') {
+    } else if ((path === '/' || path === '/index.html') && (href === '/index.html' || href === '/')) {
       link.classList.add('active');
     }
   });
 }
 
 /* Initialize common elements */
-document.addEventListener('DOMContentLoaded', () => {
+function initApp() {
   initMobileMenu();
   highlightActiveNav();
   SyncManager.updateNetworkBanner();
@@ -139,8 +139,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* Register Service Worker */
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/service-worker.js')
+    navigator.serviceWorker.register('/service-worker.js', { scope: '/' })
       .then(reg => console.log('Service Worker registered:', reg.scope))
       .catch(err => console.log('Service Worker registration failed:', err));
   }
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}
