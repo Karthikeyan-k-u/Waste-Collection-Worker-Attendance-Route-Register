@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Waste Worker Route Register</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="manifest" href="/manifest.json">
+</head>
+<body>
+  <div id="network-banner" class="network-banner"></div>
+
+  <header class="header">
+    <div class="header-content">
+      <div>
+        <h1>Waste Collection Worker Attendance &amp; Route Register</h1>
+      </div>
+      <button class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <div class="nav-content">
+      <a href="/" class="active">Dashboard</a>
+      <a href="/new-record.html">New Record</a>
+      <a href="/complaints.html">Complaints</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="sync-bar">
+      <h2 class="page-title" style="margin-bottom:0;">Dashboard</h2>
+      <button id="sync-btn" class="btn btn-primary">Sync Now</button>
+    </div>
+
+    <div id="summary-grid" class="summary-grid"></div>
+
+    <div class="filters-bar">
+      <div class="filter-group search-group">
+        <label for="search-input">Search</label>
+        <input type="text" id="search-input" placeholder="Search by worker name, code, route, ward...">
+      </div>
+      <div class="filter-group">
+        <label for="filter-date">Date</label>
+        <input type="date" id="filter-date">
+      </div>
+      <div class="filter-group">
+        <label for="filter-attendance">Attendance</label>
+        <select id="filter-attendance">
+          <option value="">All</option>
+          <option value="Present">Present</option>
+          <option value="Absent">Absent</option>
+          <option value="Leave">Leave</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-coverage">Coverage</label>
+        <select id="filter-coverage">
+          <option value="">All</option>
+          <option value="Covered">Covered</option>
+          <option value="Partially Covered">Partially Covered</option>
+          <option value="Not Covered">Not Covered</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-route">Route</label>
+        <select id="filter-route">
+          <option value="">All Routes</option>
+        </select>
+      </div>
+      <div class="filters-actions">
+        <button id="clear-filters" class="btn btn-outline">Clear Filters</button>
+      </div>
+    </div>
+
+    <p id="record-count" class="record-info">Loading records...</p>
+
+    <div id="loading-state" class="loading" style="display:flex;">
+      <div class="spinner"></div>
+      <p>Loading dashboard data...</p>
+    </div>
+
+    <div id="table-container" class="card" style="display:none; padding:0; overflow:hidden;">
+      <div class="table-container">
+        <table class="dashboard-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Worker Name</th>
+              <th>Emp Code</th>
+              <th>Route Name</th>
+              <th>Route Code</th>
+              <th>Ward</th>
+              <th>Attendance</th>
+              <th>Coverage</th>
+              <th>Complaints</th>
+              <th>Sync</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="records-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="no-results" class="empty-state" style="display:none;">
+      <span class="icon">&#128270;</span>
+      <h3>No Results Found</h3>
+      <p>No records match your search or filter criteria. Try adjusting your filters.</p>
+    </div>
+
+    <div id="empty-state" class="empty-state" style="display:none;">
+      <span class="icon">&#128203;</span>
+      <h3>No Records Yet</h3>
+      <p>No daily records have been created yet. Go to <a href="/new-record.html">New Record</a> to create one.</p>
+    </div>
+
+    <div id="error-state" class="error-state" style="display:none;"></div>
+  </main>
+
+  <footer class="footer">
+    <p>Waste Worker Route Register &copy; 2026  Karthikeyan K U </p>
+  </footer>
+
+  <script src="/js/validation.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/indexed-db.js"></script>
+  <script src="/js/sync.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

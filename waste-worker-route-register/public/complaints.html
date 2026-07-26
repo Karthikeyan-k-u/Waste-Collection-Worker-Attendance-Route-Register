@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complaints - Waste Worker Route Register</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/forms.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="manifest" href="/manifest.json">
+</head>
+<body>
+  <div id="network-banner" class="network-banner"></div>
+
+  <header class="header">
+    <div class="header-content">
+      <div>
+        <h1>Waste Collection Worker Attendance &amp; Route Register</h1>
+      </div>
+      <button class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <div class="nav-content">
+      <a href="/">Dashboard</a>
+      <a href="/new-record.html">New Record</a>
+      <a href="/complaints.html" class="active">Complaints</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h2 class="page-title">Complaint Management</h2>
+
+    <!-- Add Complaint Form -->
+    <div class="card">
+      <div class="card-header">Register New Complaint</div>
+      <form id="complaint-form" class="complaint-form" novalidate>
+        <div class="form-group">
+          <label for="complaint-route-select">Route <span class="required">*</span></label>
+          <select id="complaint-route-select" required>
+            <option value="">-- Select Route --</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="complaint-date">Complaint Date <span class="required">*</span></label>
+          <input type="date" id="complaint-date" required>
+        </div>
+        <div class="form-group">
+          <label for="complaint-status-select">Status</label>
+          <select id="complaint-status-select">
+            <option value="Open">Open</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="complaint-description">Description <span class="required">*</span></label>
+          <input type="text" id="complaint-description" placeholder="Describe the complaint (5-300 chars)" maxlength="300" required>
+        </div>
+        <div class="form-group" style="align-self: flex-end;">
+          <button type="submit" class="btn btn-primary">Submit Complaint</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Complaints List -->
+    <div class="card">
+      <div class="card-header">All Complaints</div>
+
+      <div class="filters-bar" style="margin-bottom: var(--space-md);">
+        <div class="filter-group search-group">
+          <label for="complaint-search">Search</label>
+          <input type="text" id="complaint-search" placeholder="Search by code, route, description...">
+        </div>
+        <div class="filter-group">
+          <label for="filter-complaint-route">Route</label>
+          <select id="filter-complaint-route">
+            <option value="">All Routes</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-complaint-status">Status</label>
+          <select id="filter-complaint-status">
+            <option value="">All</option>
+            <option value="Open">Open</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-complaint-date">Date</label>
+          <input type="date" id="filter-complaint-date">
+        </div>
+        <div class="filters-actions">
+          <button id="clear-complaint-filters" class="btn btn-outline">Clear</button>
+        </div>
+      </div>
+
+      <p id="complaint-count" class="record-info">Loading complaints...</p>
+
+      <div id="complaints-loading" class="loading">
+        <div class="spinner"></div>
+        <p>Loading complaints...</p>
+      </div>
+
+      <div id="complaints-table-container" class="table-container" style="display:none;">
+        <table>
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Date</th>
+              <th>Route</th>
+              <th>Ward</th>
+              <th>Description</th>
+              <th>Status</th>
+              <th>Update</th>
+            </tr>
+          </thead>
+          <tbody id="complaints-tbody"></tbody>
+        </table>
+      </div>
+
+      <div id="complaints-empty" class="empty-state" style="display:none;">
+        <span class="icon">&#128203;</span>
+        <h3>No Complaints</h3>
+        <p>No complaints have been registered yet.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Waste Worker Route Register &copy; 2026 | Karthikeyan K U | Prince Dr. K. Vasudevan College of Engineering and Technology</p>
+  </footer>
+
+  <script src="/js/validation.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/indexed-db.js"></script>
+  <script src="/js/sync.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/complaints.js"></script>
+</body>
+</html>

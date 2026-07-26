@@ -1,0 +1,29 @@
+{
+  "name": "waste-worker-route-register",
+  "version": "1.0.0",
+  "description": "Waste Collection Worker Attendance and Route Register - SIH 2026 Internal Practical Assessment",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "setup": "node server/initialize-database.js && node server/seed-data.js",
+    "test": "node --test server/tests/*.test.js",
+    "dev": "node server/server.js"
+  },
+  "keywords": [
+    "waste-management",
+    "attendance",
+    "route-register",
+    "sih2026"
+  ],
+  "author": "Karthikeyan K U",
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^11.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0"
+  }
+}

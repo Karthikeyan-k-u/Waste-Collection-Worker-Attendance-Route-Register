@@ -1,0 +1,21 @@
+{
+  "name": "Waste Worker Route Register",
+  "short_name": "WasteRouteRegister",
+  "description": "Waste Collection Worker Attendance and Route Register",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f0f2f5",
+  "theme_color": "#1a3a5c",
+  "icons": [
+    {
+      "src": "/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
